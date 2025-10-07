@@ -28,7 +28,6 @@ if ($dbConnection && $dbConnection->connect_error == false) {
 }
 ?>
 
-
 <table style="width: 50%; border: 1px solid; margin: 0 auto; text-align: center;">
     <thead style="background-color: #f2f2f2;">
     <tr>

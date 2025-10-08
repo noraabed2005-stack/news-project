@@ -31,7 +31,7 @@ if ($dbConnection && $dbConnection->connect_error == false) {
         }
 
     } else {
-        echo "<h4 style='color:red;text-align:center;'>Then name filed required</h4>";
+        echo "<h4 style='color:red;text-align:center;'>The name filed required</h4>";
     }
 } else {
     echo "<h4 style='color:red;text-align:center;'>Database connection failed</h4>";

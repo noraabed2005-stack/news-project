@@ -7,16 +7,45 @@
 </head>
 <body style="text-align: center;">
 
-<h1>Create new category </h1>
-<form action="../../config/category/new.php" method="post">
 
-    <input style="padding: 5px;margin: 10px" type="text" name="name" placeholder="name"><br>
+<div style="width: 200px;margin-top: 20px">
 
-    <button style="padding: 5px;margin: 10px" type="submit">Submit</button>
-</form>
-<br>
-<br>
+    <h1>Categories</h1>
+    <a style="margin: 20px" href="../dashboard.html">
+        <h3 style="display: inline; margin: 20px;">Dashboard</h3>
+    </a>
 
+    <br>
+    <br>
+    <a style="margin: 20px" href="../categories/index.php">
+        <h3 style="display: inline; margin: 20px;">Categories</h3>
+    </a>
+    <br>
+    <br>
+
+    <a style="margin: 20px" href="../posts/index.php">
+        <h3 style="display: inline; margin: 20px;">Posts</h3>
+    </a>
+
+    <br>
+    <br>
+
+    <a style="margin: 20px" href="../posts/deleted_posts.php">
+        <h3 style="display: inline; margin: 20px;">Deleted posts</h3>
+    </a>
+</div>
+
+<div>
+    <h1>Create new category </h1>
+    <form action="../../config/category/new.php" method="post">
+
+        <input style="padding: 5px;margin: 10px" type="text" name="name" placeholder="name"><br>
+
+        <button style="padding: 5px;margin: 10px" type="submit">Submit</button>
+    </form>
+    <br>
+    <br>
+</div>
 <?php
 
 include "../../config/database.php";

@@ -9,9 +9,7 @@ if ($dbConnection && $dbConnection->connect_error == false) {
 
     if (!empty($email) && !empty($password)) {
 
-        $SQL = "SELECT * FROM users WHERE email='$email'";
-
-        $result = $dbConnection->query($SQL);
+        $result = $dbConnection->query("SELECT * FROM users WHERE email='$email'");
 
         if ($result->num_rows > 0) {
 

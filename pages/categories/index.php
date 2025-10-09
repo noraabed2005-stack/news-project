@@ -33,9 +33,28 @@
 
         <button style="padding: 5px;margin: 10px" type="submit">Submit</button>
     </form>
-    <br>
-    <br>
+    <?php
+        session_start();
+        $errorMessage = $_SESSION["error_message"] ?? '';
+        $successMessage = $_SESSION["success_message"] ?? '';
+        unset($_SESSION["error_message"]);
+        unset($_SESSION["success_message"]);
+    ?>
+
+    <?php
+    if (!empty($errorMessage)) : ?>
+        <h4 style="color:red;text-align:center;"><?php echo $errorMessage ?></h4>
+    <?php endif; ?>
+
+    <?php
+    if (!empty($successMessage)) : ?>
+        <h4 style="color:green;text-align:center;">
+            <?php echo $successMessage; ?>
+        </h4>
+    <?php endif; ?>
 </div>
+
+
 <?php
 
 include "../../config/database.php";

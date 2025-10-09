@@ -57,7 +57,7 @@ if ($dbConnection && $dbConnection->connect_error == false) {
         <h1>Create new post </h1>
 
         <form action="../../config/posts/new.php" method="POST" enctype="multipart/form-data">
-            <input style="width: 300px;padding: 5px" type="text" id="title" name="title" placeholder="Title" required><br><br>
+            <input style="width: 300px;padding: 5px" type="text" id="title" name="title" placeholder="Title"><br><br>
 
             <select style="width: 315px;padding: 5px" name="category_id" id="category_id">
                 <option value="">Select Category</option>
@@ -78,7 +78,7 @@ if ($dbConnection && $dbConnection->connect_error == false) {
             </select><br><br>
 
             <textarea placeholder="Description" style="width: 305px;padding: 5px" id="description" name="description" rows="4"
-                      required></textarea><br><br>
+                      ></textarea><br><br>
 
             <label style="margin-top: 20px" for="image">Image:</label><br>
             <input style="padding: 5px" type="file" id="image" name="image" accept="image/*"><br><br>
@@ -136,7 +136,8 @@ if ($dbConnection && $dbConnection->connect_error == false) {
         echo "<td style='padding: 10px; border: 1px solid #ddd;'>" . htmlspecialchars($post['description']) . "</td>";
 
         echo "<td style='padding: 10px; border: 1px solid #ddd;'>
-                <a href='../../config/posts/delete.php?id=" . $post['id'] . "'>Delete</a>
+                <a style='padding: 2px;' href='../../config/posts/delete.php?id=" . $post['id'] . "'>Delete</a>
+                <a style='padding: 2px;' href='../../config/posts/edit.php?id=" . $post['id'] . "'>Edit</a>
             </td>";
         echo "</tr>";
     }

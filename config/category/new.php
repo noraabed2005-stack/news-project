@@ -1,5 +1,6 @@
 <?php
 include "../database.php";
+session_start();
 
 function validationData($data)
 {
@@ -20,19 +21,16 @@ if ($dbConnection && $dbConnection->connect_error == false) {
         );
 
         if ($result == true) {
-            echo "
-                <h4 style='color:green;text-align:center;'>
-                New category created successfully
-                <a href='../../pages/categories/index.php'>Categories</a>
-                </h4>
-                ";
+            $_SESSION['success_message'] = "New category created successfully";
         } else {
-            echo "<h4 style='color:red;text-align:center;'>Create category failed $dbConnection->error</h4>";
+            $_SESSION['error_message'] = "Create category failed $dbConnection->error";
         }
 
     } else {
-        echo "<h4 style='color:red;text-align:center;'>The name filed required</h4>";
+        $_SESSION['error_message'] = "The name filed required";
     }
 } else {
-    echo "<h4 style='color:red;text-align:center;'>Database connection failed</h4>";
+    $_SESSION['error_message'] = "Database connection failed";
 }
+
+header("location:../../pages/categories/index.php");

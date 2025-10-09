@@ -7,32 +7,22 @@
 </head>
 <body style="text-align: center;">
 
-
-<div style="width: 200px;margin-top: 20px">
-
-    <h1>Categories</h1>
-    <a style="margin: 20px" href="../dashboard.html">
-        <h3 style="display: inline; margin: 20px;">Dashboard</h3>
-    </a>
-
-    <br>
-    <br>
-    <a style="margin: 20px" href="../categories/index.php">
-        <h3 style="display: inline; margin: 20px;">Categories</h3>
-    </a>
-    <br>
-    <br>
-
-    <a style="margin: 20px" href="../posts/index.php">
-        <h3 style="display: inline; margin: 20px;">Posts</h3>
-    </a>
-
-    <br>
-    <br>
-
-    <a style="margin: 20px" href="../posts/deleted_posts.php">
-        <h3 style="display: inline; margin: 20px;">Deleted posts</h3>
-    </a>
+<div style="margin-top: 20px;">
+    <h1>Posts</h1>
+    <div style="display: flex; justify-content: center; gap: 30px; align-items: center; margin-top: 20px;">
+        <a href="../dashboard.html" style="text-decoration: none; color: #7878ea;">
+            <h3>Dashboard</h3>
+        </a>
+        <a href="../categories/index.php" style="text-decoration: none; color: #7878ea;">
+            <h3>Categories</h3>
+        </a>
+        <a href="../posts/index.php" style="text-decoration: none; color: #7878ea;">
+            <h3>Posts</h3>
+        </a>
+        <a href="../posts/deleted_posts.php" style="text-decoration: none; color: #7878ea;">
+            <h3>Deleted posts</h3>
+        </a>
+    </div>
 </div>
 
 <div>

@@ -1,6 +1,6 @@
 <?php
-session_start();
 include "database.php";
+session_start();
 
 if ($dbConnection && $dbConnection->connect_error == false) {
 
@@ -22,15 +22,17 @@ if ($dbConnection && $dbConnection->connect_error == false) {
                 header("location:../pages/dashboard.html");
                 exit;
             } else {
-                echo "<h4 style='color:red;text-align:center;'>Email or password is incorrect</h4>";
+                $_SESSION['success_message'] = "Email or password is incorrect";
             }
         } else {
-            echo "<h4 style='color:red;text-align:center;'>Email or password is incorrect</h4>";
+            $_SESSION['error_message'] = "Email or password is incorrect";
         }
     } else {
-        echo "<h4 style='color:red;text-align:center;'>All inputs are required</h4>";
+        $_SESSION['error_message'] = "All inputs are required";
     }
 } else {
-    echo "<h4 style='color:red;text-align:center;'>Database connection failed</h4>";
+    $_SESSION['error_message'] = "Database connection failed";
 }
+
+header("location:../pages/login.php");
 ?>

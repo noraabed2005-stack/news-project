@@ -1,5 +1,6 @@
 <?php
 include "database.php";
+session_start();
 
 function validationData($data)
 {
@@ -23,14 +24,17 @@ if ($dbConnection && $dbConnection->connect_error == false) {
         );
 
         if ($result == true) {
-            echo "<h4 style='color:green;text-align:center;'>New account created successfully</h4>";
+            $_SESSION['success_message'] = "New account created successfully";
         } else {
-            echo "<h4 style='color:red;text-align:center;'>Create account failed $dbConnection->error</h4>";
+            $_SESSION['error_message'] = "Create account failed $dbConnection->error";
         }
 
     } else {
-        echo "<h4 style='color:red;text-align:center;'>All inputs are required</h4>";
+        $_SESSION['error_message'] = "All inputs are required";
     }
 } else {
-    echo "<h4 style='color:red;text-align:center;'>Database connection failed</h4>";
+    $_SESSION['error_message'] = "Database connection failed";
 }
+
+header("location:../pages/register.php");
+
